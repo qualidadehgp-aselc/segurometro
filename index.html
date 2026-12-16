@@ -229,7 +229,7 @@ const SN=()=>S.sec=="ALL"?"Hospital (todos os setores)":S.sec;
 async function expDash(fmt){const m=M(S.sec,S.ym),F=await frame(1920,1200),{c,W}=F,[cl,cc]=cls(m.score),mi=metasOf(S.sec);head(F,"Score geral · "+SN()+" · "+mn(S.ym));
 c.drawImage(await svgI(gauge(m.score),480,480),W/2-240,165,480,480);c.textAlign="center";
 c.fillStyle=cc;c.font="bold 54px "+FN;c.fillText(cl,W/2,700);c.fillStyle="#17324d";c.font="26px "+FN;let l=meta()==null?"Meta institucional não configurada":"Meta institucional: "+meta()+"%";if(meta()!=null&&m.score!=null){const d=m.score-meta();l+="   ·   Diferença: "+(d>=0?"+":"")+d.toFixed(1).replace(".",",")+" p.p."}c.fillText(l,W/2,745);
-c.font="22px "+FN;c.fillStyle="#4a6578";c.fillText((m.used<3?"Score parcial ("+m.used+" de 3 critérios)   ·   ":"")+"Adesão média às metas aplicáveis: "+f1(m.adm),W/2,783);
+c.font="22px "+FN;c.fillStyle="#4a6578";c.fillText("Adesão média às metas aplicáveis: "+f1(m.adm),W/2,783);
 const cols=mi.length>4?3:2,cw=cols==3?520:780,rows=Math.max(1,Math.ceil(mi.length/cols));card(c,90,810,1740,100+rows*58);c.textAlign="left";c.fillStyle="#17324d";c.font="bold 28px "+FN;c.fillText("Adesão às metas de segurança aplicáveis",135,858);
 mi.forEach((g,k)=>{const p=m.gp[g],x=135+(k%cols)*(cw+60),y=912+Math.floor(k/cols)*58;c.font="22px "+FN;c.fillStyle="#17324d";c.textAlign="left";c.fillText(METAS[g],x,y);c.textAlign="right";c.font="bold 22px "+FN;c.fillText(f1(p),x+cw,y);c.fillStyle="#d3e0e7";rr(c,x,y+12,cw,14,7);c.fill();if(p){c.fillStyle=cls(p)[1];rr(c,x,y+12,Math.max(14,cw*p/100),14,7);c.fill()}});
 if(!mi.length){c.textAlign="left";c.font="22px "+FN;c.fillStyle="#4a6578";c.fillText("Nenhuma meta aplicável cadastrada para este setor.",135,912)}
